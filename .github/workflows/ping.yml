@@ -1,0 +1,14 @@
+name: ping
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: ping
+        env:
+          URL: ${{ secrets.PING_URL }}
+        run: curl -s -o /dev/null -w "%{http_code}\n" --max-time 45 "$URL"

@@ -1,0 +1,3 @@
+# ping
+
+Petit minuteur.
